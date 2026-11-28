@@ -532,6 +532,13 @@ main h6 {
   padding-left: 0.75em;
 }
 
+.centered-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 /* -------------------------------------------------------- */
 /* CONTENT IMAGES */
 /* -------------------------------------------------------- */
