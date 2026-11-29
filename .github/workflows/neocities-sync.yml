@@ -24,14 +24,26 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
-      - run: pip install requests
+      - run: pip install requests pillow
 
       - name: Sync with Neocities
         env:
           NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
         run: python scripts/neocities_sync.py
+
+      # Small copies of the comic pages shown in the minicomics.html marquees
+      # (see scripts/make_thumbs.py). A problem here must not block the sync.
+      - name: Make missing minicomics thumbnails
+        continue-on-error: true
+        env:
+          NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          python scripts/make_thumbs.py
+          if [ -n "$(git status --porcelain -- site/minicomics/thumbs)" ]; then
+            python scripts/neocities_sync.py   # uploads the new thumbnails
+          fi
 
       - name: Commit sync results
         run: |
@@ -42,12 +54,16 @@ jobs:
             echo "Nothing to commit."
             exit 0
           fi
-          # Files under site/ changed only if something came down from Neocities.
+          # Files under site/ changed only if something came down from Neocities
+          # or new thumbnails were made.
           # A state-only change means the repo's files were uploaded to Neocities.
           if git diff --cached --quiet -- site; then
             msg="Sync to Neocities (record uploaded files)"
           else
             msg="Sync from Neocities"
+          fi
+          if ! git diff --cached --quiet -- site/minicomics/thumbs; then
+            msg="$msg + new minicomics thumbnails"
           fi
           git commit -m "$msg"
           git pull --rebase origin main
