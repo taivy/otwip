@@ -49,12 +49,13 @@ def main() -> None:
     for name in names:
         src = find_source(name)
         if src is None:
-            print(f"MISSING: no source image {name}.png for thumbs/{name}.webp,"
-                  f"probably unused - remove that thumb image")
+            print(f"MISSING: no source image {name}.png for thumbs/{name}.webp, "
+                  f"path is used on for img tag on html page but its source is missing; "
+                  f"check if the image is in {SOURCE_DIRS} or if the name is incorrect (or a typo)")
             missing += 1
             continue
         dst = OUT_DIR / f"{name}.webp"
-        # File dates are not check because they are not reliable after a git checkout
+        # File dates are not checked because they are not reliable after a git checkout
         if dst.exists():
             continue
         try:
