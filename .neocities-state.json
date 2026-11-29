@@ -314,11 +314,12 @@
  "neocities.png": "fd2ee41b1922a39a716cacb88c323d613b0955e4",
  "not_found.html": "d7f004e9d3b2eaaa8827f741356f1122dc9eb030",
  "prologue/Colony.html": "c653da62b48323a215dac14278375cd6877ce007",
- "prologue/Labyrinth.html": "c653da62b48323a215dac14278375cd6877ce007",
+ "prologue/Labyrinth-image.png": "719100dcf6af246997ccb180f8980166c37b94b9",
+ "prologue/Labyrinth.html": "e99f12f0e0fe9bc3a6a015b9ebcd3db94d6356c5",
  "prologue/bloodlines.html": "c653da62b48323a215dac14278375cd6877ce007",
  "prologue/bloodlines/rhinestone": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
  "prologue/cast.html": "f9ca466bebf8ee52400a1d6580952e7ac998a56d",
- "prologue/locations.html": "c653da62b48323a215dac14278375cd6877ce007",
+ "prologue/locations.html": "ffb2e730eefa1ceec1ca090fefedb9534ede735e",
  "prologue/prologueheader.png": "665bde019807a9d4263f9495532dcb7e1761e385",
  "prologue/rhineICON.png": "97dfb3bc75e6a818574ec49fda1628eecacd7473",
  "prologue/rhinestone.html": "8762a5f446f76b19c70714f9d5440e81efa5578b",
@@ -327,6 +328,9 @@
  "release-order.html": "6e387b059e74f8ef30bddf312ad0b9330a978396",
  "robots.txt": "c00e58f796b660a63abb0f2f51e032fae440891f",
  "seemore.png": "5330239b958fc7ed9600e0ea055b5170936a358a",
- "shared.css": "c4af6b0035b1c865605139afff7acef281adaf2a",
- "style.css": "0fa6272e5653a138cec04ddde7bba379b9ec38b3"
+ "shared.css": "4a069f863db49d9f3b131386304657c2da3f44c7",
+ "style.css": "0fa6272e5653a138cec04ddde7bba379b9ec38b3",
+ "zines/PT56.jpg": "559569a903daea9a2eb05d7f559e44df8e34a00b",
+ "zines/WEDIN14.png": "53f67fd352e25550ba3b896d7fde62ffa777ca16",
+ "zines/WEDIN22.png": "aafcebb8f8de4d2570ab91474db00058dd261d91"
 }
