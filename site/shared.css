@@ -175,6 +175,7 @@ aside hr {
   font-size: 2.2em;
   font-family: var(--heading-font);
   justify-content: center;
+  padding: 10px;
 }
 
 .sidebar-image {
@@ -214,6 +215,18 @@ aside hr {
 
 .sidebar-section blockquote > *:last-child {
   margin-bottom: 0;
+}
+
+.sidebar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; /* Optional spacing between columns and rows */
+  border: none;
+  justify-content: center;
+}
+
+.sidebar-grid img {
+  width: 100%;
 }
 
 /* --------------- */
