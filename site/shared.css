@@ -477,7 +477,7 @@ main center {
 main hr {
   border: 0;
   border-top: var(--border);
-  margin: 1.5em 0;
+  margin: 1em 0;
 }
 
 section {
@@ -708,6 +708,7 @@ main h6 {
     max-height: none;
     padding: 15px;
   }
+
 
   .images {
     flex-wrap: wrap;
