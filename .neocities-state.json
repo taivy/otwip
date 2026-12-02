@@ -11,7 +11,7 @@
  "epilogue/foxglove.html": "b82b76b2ab3c37258dadc43d75042c369a0d1a25",
  "epilogue/indi-as-sumac.png": "161c8d78094e7501d6bc8d9764b8d6200f36ebac",
  "epilogue/locations.html": "886282425f63267470557b8bc124235ada347169",
- "epilogue/outskirts.html": "1b9238dc239bee42778b986c05b88eb253f87cec",
+ "epilogue/outskirts.html": "44eae2e7b6c686bfc649b3ac90471e2978e5482d",
  "epilogue/rhyolite-group.html": "66a6f711f5de7d18d4c2e12d940f9f01526a9ef8",
  "epilogue/style.css": "e021c20388d7e572a834f9f63a2138cac81474c5",
  "gallery.html": "a3fd649d0e3d49a24e136301dd24635608e85c40",
@@ -450,11 +450,15 @@
  "shared.css": "dfd43e3c08653425404e0d46fed07d2dd0e779fb",
  "style.css": "0fa6272e5653a138cec04ddde7bba379b9ec38b3",
  "the-heart.html": "c7a90c801934a174351450fd1c513b13721b356c",
+ "vortex.html": "01fd947504df75ff2ef58461cbd2553aff83326c",
  "zines/AUO14.png": "ed9948ff12a3b99394343e16e5c2d5c87b6b87b7",
  "zines/BR2.png": "6abb11a456cb7dfd7b44211098c0f3620e0361a9",
+ "zines/BR20.png": "815b97592fc9171b0861de0867e3935af791cb39",
+ "zines/BR54.png": "b33d0f55bf91cb721925df4c7652fdd47903a919",
  "zines/DVL28.png": "aba28360ed55e3c29773c7e0441ec4f3f9dc9bbb",
  "zines/DVL90.png": "9626d9bcb120d7cf7e3c132ea38d0a78d13f3989",
  "zines/GGDS6.jpg": "8c95b0be632db200e9c8e34168dc890a20824527",
+ "zines/GGDS73.png": "bacc500fba72cd8e14f0c474d52a65195a74f68b",
  "zines/GOU18.png": "bb1c6c9b8c366f1ebe5b564f2cb9821c3020c323",
  "zines/GOU42.png": "6ca738c1f24ae2cf6b8ddb2e33ccb70e311d26e2",
  "zines/HH54.png": "0892cc13de7e55c6c8c3c919fbe62e0bb39d70d5",
@@ -485,5 +489,6 @@
  "zines/WEDIN22.png": "aafcebb8f8de4d2570ab91474db00058dd261d91",
  "zines/WEDIN36.png": "9e3e8b8cf44eefd17eaf27e2b0812a125e7a0f20",
  "zines/WEDIN50.png": "b1718f770974c4afe41fb896f7d4828c94733201",
- "zines/WEDIN52.png": "f9690c2520df4a48a80544b007ab5e0cb4949554"
+ "zines/WEDIN52.png": "f9690c2520df4a48a80544b007ab5e0cb4949554",
+ "zines/WEDIN57.png": "aedd343cb77fb8fdf6288cba4fb5120339cc1ea0"
 }
