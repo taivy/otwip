@@ -17,8 +17,10 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent.parent / "site"
 PAGE = SITE / "minicomics.html"
 OUT_DIR = SITE / "minicomics" / "thumbs"
-# Where to look for the full-size page that a thumbnail is made from.
+# Where to look for the full-size images that a thumbnail is made from
 SOURCE_DIRS = [SITE / "minicomics", SITE]
+# Extensions tried for the full-size images, in this order (Neocities is case-sensitive)
+SOURCE_EXTS = [".png", ".jpg", ".jpeg"]
 
 # 2x the 275px display width (width each picture has in the marquee)
 WIDTH = 550
@@ -37,8 +39,9 @@ def make_thumb(src: Path, dst: Path) -> None:
 
 def find_source(name: str):
     for folder in SOURCE_DIRS:
-        if (folder / f"{name}.png").exists():
-            return folder / f"{name}.png"
+        for ext in SOURCE_EXTS:
+            if (folder / f"{name}{ext}").exists():
+                return folder / f"{name}{ext}"
     return None
 
 
@@ -49,7 +52,7 @@ def main() -> None:
     for name in names:
         src = find_source(name)
         if src is None:
-            print(f"MISSING: no source image {name}.png for thumbs/{name}.webp, "
+            print(f"MISSING: no source image {name} ({', '.join(SOURCE_EXTS)}) for thumbs/{name}.webp, "
                   f"path is used on for img tag on html page but its source is missing; "
                   f"check if the image is in {SOURCE_DIRS} or if the name is incorrect (or a typo)")
             missing += 1
