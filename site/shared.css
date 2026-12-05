@@ -555,6 +555,25 @@ main h6 {
   width: 100%;
 }
 
+.multi-columns {
+  column-width: 260px; /* Automatically adjusts column count to screen size */
+  column-gap: 2.5rem;
+  column-rule: 1px solid;
+  padding: 1.5rem 1rem;
+}
+
+.column-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.column-list li {
+  margin-bottom: 0.35rem;
+  padding-left: 1rem;
+  text-align: center;
+}
+
 /* -------------------------------------------------------- */
 /* CONTENT IMAGES */
 /* -------------------------------------------------------- */
