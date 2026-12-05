@@ -78,7 +78,7 @@
             
             
             <div id="to-my-son" class="tab">
-              <h1 id="to-my-son"><div style="text-align:center;">To My Son</div></h1>
+              <h1><div style="text-align:center;">To My Son</div></h1>
               <img src="to-my-son.png" style="width:100%">
               <blockquote>
                 <b>Characters featured:</b> <a href="/epilogue/calabar.html">Calabar</a>, <a href="/epilogue/goathead.html">Goathead</a>, <a href="/prologue/eryx.html">Eryx</a>, <a href="/prologue/cypress.html">Cypress</a>, <a href="/epilogue/rhyolite.html">Rhyolite</a>, <a href="/epilogue/milkweed.html">Milkweed</a>, <a href="/epilogue/cattail.html">Cattail</a>, <a href="/epilogue/weaver.html">Weaver</a>, <a href="/epilogue/kobb.html">Kobb</a>, unnamed characters.
@@ -159,13 +159,13 @@
             </div>
 
             <div id="unnatural-gardens" class="tab" style="display:none">
-              <h1 id="unnatural-gardens"><div style="text-align:center;">Unnatural Gardens</div></h1>
+              <h1><div style="text-align:center;">Unnatural Gardens</div></h1>
               <img src="unnatural-gardens.png" style="width:100%">
               <p>Newmoon loves Indi and is completely normal about it ♥ Yay ♥</p>
             </div>
 
             <div id="place-right" class="tab" style="display:none">
-              <h1 id="place-right"><div style="text-align:center;">My Place to the Right</div></h1>
+              <h1><div style="text-align:center;">My Place to the Right</div></h1>
               <img src="my-place-to-the-right.png" style="width:100%">
               <blockquote>
                 <b>Characters featured:</b> <a href="/epilogue/marigold.html">Marigold</a>, <a href="/epilogue/larkspur.html">Larkspur</a>, <a href="/epilogue/binturong.html">Binturong</a>, other mentions, unnamed characters.
@@ -199,7 +199,7 @@
               </div>
               
               <div id="foolish-monologue" class="tab" style="display:none">
-              <h1 id="foolish-monologue"><div style="text-align:center;">A Foolish Monologue</div></h1>
+              <h1><div style="text-align:center;">A Foolish Monologue</div></h1>
               <img src="afoolishmonologue.png" style="width:100%">
               <blockquote>
                 <b>Characters featured:</b> <a href="/epilogue/nightshade.html">Nightshade</a>, <a href="/epilogue/doe.html">Doe</a>, <a href="/epilogue/marigold.html">Marigold</a>, <a href="/epilogue/anatase.html">Anatase</a>, <a href="/epilogue/albacore.html">Albacore</a>, <a href="/epilogue/albatross.html">Albatross</a>, <a href="/epilogue/larkspur">Larkspur</a>.
@@ -251,13 +251,28 @@
          <!-- Closing .layout: -->
       </div>
       <!-- Add any additional Javascript code (<script></script>) here. -->
-      <!-- Same scroll speed for every marquee: -->
+      <!-- Writing tabs: button opens its story and puts its name in the URL.
+           Links like writings.html#place-right also open the story (the name is the id of its class="tab" div) -->
       <script>
-      function openTab(tabName) {
-        document.querySelectorAll(".tab").forEach(tab => {
-          tab.style.display = "none";
+      function showTab(id) {
+        const target = id && document.getElementById(id);
+        const tab = target && target.closest(".tab");
+        if (!tab) return null; // not a story tab
+        document.querySelectorAll(".tab").forEach(t => {
+          t.style.display = "none";
         });
-        document.getElementById(tabName).style.display = "block"; }
+        tab.style.display = "";
+        return target;
+      }
+      function openTab(tabName) {
+        if (showTab(tabName)) history.replaceState(null, "", "#" + tabName);
+      }
+      function openTabFromLink() {
+        const target = showTab(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+      window.addEventListener("hashchange", openTabFromLink);
+      openTabFromLink();
       </script>
       <!-- Click a picture to see it full size: -->
       <script src="/imgbox.js"></script>
