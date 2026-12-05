@@ -19,7 +19,9 @@ const imgbox = document.createElement("dialog");
 imgbox.className = "imgbox";
 imgbox.setAttribute("closedby", "any");
 imgbox.innerHTML =
-  '<button type="button" class="imgbox-close" aria-label="Close">×</button>' +
+  '<button type="button" class="imgbox-close" aria-label="Close">' +
+  '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5"/></svg>' +
+  "</button>" +
   '<img alt="">' +
   '<p class="imgbox-caption"></p>';
 document.body.append(imgbox);
@@ -37,8 +39,21 @@ function openImgbox(img) {
   imgbox.showModal();
 }
 
-// TODO: fix so it only closes on backdrop click, not on image itself
-imgbox.addEventListener("click", () => imgbox.close());
+// Close with the "X" button
+imgbox.querySelector(".imgbox-close").addEventListener("click", () => imgbox.close());
+
+// Replicate closedby="any" for browsers that don't support it (Safari): click
+// on the backdrop closes the dialog, click on the dialog doesn't.
+// The coordinate check to detect whether the click was outside the dialog box
+// is needed because "target" is "imgbox" both when click is on box padding and on backdrop
+imgbox.addEventListener("click", (event) => {
+  if (event.target !== imgbox) return;
+  const box = imgbox.getBoundingClientRect();
+  const outside =
+    event.clientX < box.left || event.clientX > box.right ||
+    event.clientY < box.top || event.clientY > box.bottom;
+  if (outside) imgbox.close();
+});
 
 // Discard the img after closing, so it doesn't reappear in other img box on opening
 imgbox.addEventListener("close", () => imgboxImage.removeAttribute("src"));
