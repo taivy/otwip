@@ -790,6 +790,57 @@ img.zoomable:focus-visible {
   overscroll-behavior: contain;
 }
 
+/* -------------------------------------------------------- */
+/* BACK TO TOP BUTTON                                       */
+/* -------------------------------------------------------- */
+
+.jumpnav-top {
+  position: fixed;
+  right: var(--margin);
+  bottom: var(--margin);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--link-color);
+  background: var(--content-background-color);
+  border: var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.jumpnav-top[hidden] {
+  display: none;
+}
+
+.jumpnav-top:hover {
+  color: var(--link-color-hover);
+}
+
+.jumpnav-top:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.jumpnav-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media print {
+  .jumpnav-top {
+    display: none;
+  }
+}
+
 /* please do not remove this. */
 
 #skip-to-content-link {
