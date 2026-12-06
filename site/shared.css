@@ -790,28 +790,6 @@ img.zoomable:focus-visible {
   overscroll-behavior: contain;
 }
 
-/* -------------------------------------------------------- */
-/* WRITINGS TABS CSS       (wtab = writing tab)             */
-/* -------------------------------------------------------- */
-
-.w-tab {
- display: flex;
- justify-content: center;
-}
-
-.w-tab button {
-  display: inline-flex;       /* Keeps the button inline while enabling flexbox */
-  align-items: center;        /* Vertical alignment (center, flex-start, flex-end) */
-  justify-content: center;    /* Horizontal alignment (center, flex-start, flex-end) */
-  gap: 8px;                   /* Optional spacing if you add an icon */
-}
-
-.tab {
-  display: flex;
-  flex-direction: column;
-  padding: 15px;
-}
-
 /* please do not remove this. */
 
 #skip-to-content-link {

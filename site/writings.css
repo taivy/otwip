@@ -1,0 +1,73 @@
+@import url("/shared.css");
+
+/* Variables are used like this: var(--text-color) */
+:root {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #080022;
+  --sidebar-background-color: #080022;
+
+  /* Text Colors: */
+  --text-color: #f324e7;
+  --sidebar-text-color: #f324e7;
+  --link-color: #be51ff;
+  --link-color-hover: #90ec00;
+
+  /* Borders: */
+  --border: 1px dashed #be51ff;
+
+  /* Other Settings: */
+  --padding: 24px;
+}
+
+body {
+  background-image: none;
+}
+
+::selection {
+  /* (Text highlighted by the user) */
+  background-color: #080022;
+}
+
+
+/* Links: no underline */
+a {
+  text-decoration: none;
+}
+
+
+/* -------------------------------------------------------- */
+/* WRITINGS TABS CSS       (wtab = writing tab)             */
+/* -------------------------------------------------------- */
+
+.w-tab {
+ display: flex;
+ justify-content: center;
+}
+
+.w-tab button {
+  display: inline-flex;       /* Keeps the button inline while enabling flexbox */
+  align-items: center;        /* Vertical alignment (center, flex-start, flex-end) */
+  justify-content: center;    /* Horizontal alignment (center, flex-start, flex-end) */
+  gap: 8px;                   /* Optional spacing if you add an icon */
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.tab h1 {
+  font-size: 2em;
+  text-align: center;
+  padding: 5px;
+}
+
+/* ---------- */
+
+@media (max-width: 800px) {
+  .images img {
+    width: 100%;
+  }
+}
