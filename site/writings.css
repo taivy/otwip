@@ -64,6 +64,55 @@ a {
   padding: 5px;
 }
 
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: CALABAR                          */
+/* -------------------------------------------------------- */
+
+.calabar {
+ background-color: #5a0028;
+ color: #CBB3BE;
+ padding: 10px;
+ border: 3px dashed #aa2939;
+}
+
+.calabar a{
+ color: #EBA8A8;
+}
+
+.calabar a:visited{
+ color: #EBA8A8;
+}
+
+
+.calabar a:hover {
+ color: #FF887A; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: NEWMOON                          */
+/* -------------------------------------------------------- */
+
+.newmoon {
+ background-color: #221D39;
+ color: #C7A8F5;
+ padding: 10px;
+ border: 3px dashed #5DD5C7;
+}
+
+.newmoon a{
+ color: #5DD5C7;
+}
+
+.newmoon a:visited{
+ color: #5DD5C7;
+}
+
+
+.newmoon a:hover {
+ color: #6BF9A3; 
+}
+
 /* ---------- */
 
 @media (max-width: 800px) {
