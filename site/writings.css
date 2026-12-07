@@ -70,10 +70,10 @@ a {
 /* -------------------------------------------------------- */
 
 .calabar {
- background-color: #5a0028;
+ background-color: #40011d;
  color: #CBB3BE;
  padding: 10px;
- border: 3px dashed #aa2939;
+ border: 1px dashed #aa2939;
 }
 
 .calabar a{
@@ -97,7 +97,7 @@ a {
  background-color: #221D39;
  color: #C7A8F5;
  padding: 10px;
- border: 3px dashed #5DD5C7;
+ border: 1px dashed #5DD5C7;
 }
 
 .newmoon a{
@@ -113,7 +113,371 @@ a {
  color: #6BF9A3; 
 }
 
-/* ---------- */
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: DOE                              */
+/* -------------------------------------------------------- */
+
+.doe {
+ background-color: #271B46;
+ color: #feb9f9;
+ padding: 10px;
+ border: 1px dashed #feb9f9;
+}
+
+.doe a{
+ color: #b2ffd6;
+}
+
+.doe a:visited{
+ color: #b2ffd6;
+}
+
+
+.doe a:hover {
+ color: #6BF9A3; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: NIGHTSHADE                       */
+/* -------------------------------------------------------- */
+
+.nightshade {
+ background-color: #2B0328;
+ color: #FF66D6;
+ padding: 10px;
+ border: 1px dashed #ff21aa;
+}
+
+.nightshade a {
+ color: #FF809D;
+}
+
+.nightshade a:visited {
+ color: #FF809D;
+}
+
+
+.nightshade a:hover {
+ color: #ff003b; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: KOBB                             */
+/* -------------------------------------------------------- */
+
+.kobb {
+ background-color: #1a1a1a;
+ color: #A7A5A5;
+ padding: 10px;
+ border: 1px dashed #A7A5A5;
+}
+
+.kobb a {
+ color: #A6A7AB;
+}
+
+.kobb a:visited {
+ color: #A6A7AB;
+}
+
+
+.kobb a:hover {
+ color: #888888; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: MOOSE                            */
+/* -------------------------------------------------------- */
+
+.moose {
+ background-color: #1f1f1f;
+ color: #86B8C1;
+ padding: 10px;
+ border: 1px dashed #86B8C1;
+}
+
+.moose a {
+ color: #B1B3FC;
+}
+
+.moose a:visited {
+ color: #B1B3FC;
+}
+
+
+.moose a:hover {
+ color: #BF72E9; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: MARIGOLD                         */
+/* -------------------------------------------------------- */
+
+.marigold {
+ background-color: #393d1c;
+ color: #f8f832;
+ padding: 10px;
+ border: 1px dashed #f8f832;
+}
+
+.marigold a {
+ color: #ffc634;
+}
+
+.marigold a:visited {
+ color: #ffc634;
+}
+
+
+.marigold a:hover {
+ color: #ff7300; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: MAMBA                            */
+/* -------------------------------------------------------- */
+
+.mamba {
+ background-color: #4e212a;
+ color: #ec3e3e;
+ padding: 10px;
+ border: 1px dashed #ec3e3e;
+}
+
+.mamba a {
+ color: #ffc634;
+}
+
+.mamba a:visited {
+ color: #ffc634;
+}
+
+
+.mamba a:hover {
+ color: #dcfd56; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: TIGERLILY                        */
+/* -------------------------------------------------------- */
+
+.tigerlily {
+ background-color: #292929;
+ color: #d08a80;
+ padding: 10px;
+ border: 1px dashed #d08a80;
+}
+
+.tigerlily a {
+ color: #e7fe98;
+}
+
+.tigerlily a:visited {
+ color: #e7fe98;
+}
+
+
+.tigerlily a:hover {
+ color: #fb535e; 
+}
+
+.tigerlily i {
+  color: #fe607f; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: BASALT                           */
+/* -------------------------------------------------------- */
+
+.basalt {
+ background-color: #17161a;
+ color: #746d94;
+ padding: 10px;
+ border: 1px dashed #746d94;
+}
+
+.basalt a {
+ color: #5045dc;
+}
+
+.basalt a:visited {
+ color: #5045dc;
+}
+
+
+.basalt a:hover {
+ color: #522e53; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: ANATASE                          */
+/* -------------------------------------------------------- */
+
+.anatase {
+ background-color: #202020;
+ color: #6e7070;
+ padding: 10px;
+ border: 1px dashed #6e7070;
+}
+
+.anatase a {
+ color: #5b5c5c;
+}
+
+.anatase a:visited {
+ color: #5b5c5c;
+}
+
+
+.anatase a:hover {
+ color: #2f2f2f; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: WISTERIA                         */
+/* -------------------------------------------------------- */
+
+.wisteria {
+ background-color: #701b47;
+ color: #ff529a;
+ padding: 10px;
+ border: 1px dashed #ff529a;
+}
+
+.wisteria a {
+ color: #59ffdf;
+}
+
+.wisteria a:visited {
+ color: #59ffdf;
+}
+
+
+.wisteria a:hover {
+ color: #9b6275; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: BINTURONG                        */
+/* -------------------------------------------------------- */
+
+.binturong {
+ background-color: #39232a;
+ color: #885a4b;
+ padding: 10px;
+ border: 1px dashed #885a4b;
+}
+
+.binturong a {
+ color: #cdc776;
+}
+
+.binturong a:visited {
+ color: #ffc634;
+}
+
+
+.binturong a:hover {
+ color: #831637; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: CITRINE                          */
+/* -------------------------------------------------------- */
+
+.citrine {
+ background-color: #3d3d3d;
+ color: #e4ab7a;
+ padding: 10px;
+ border: 1px dashed #e4ab7a;
+}
+
+.citrine a {
+ color: #c07360;
+}
+
+.citrine a:visited {
+ color: #c07360;
+}
+
+
+.citrine a:hover {
+ color: #b6182b; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: ALBACORE                         */
+/* -------------------------------------------------------- */
+
+.albacore {
+ background-color: #231a42;
+ color: #5fadad;
+ padding: 10px;
+ border: 1px dashed #5fadad;
+}
+
+.albacore a {
+ color: #37dca2;
+}
+
+.albacore a:visited {
+ color: #37dca2;
+}
+
+
+.albacore a:hover {
+ color: #0174ad; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: PEBBLE                           */
+/* -------------------------------------------------------- */
+
+.pebble {
+ background-color: #202020;
+ color: #b3b3b3;
+ padding: 10px;
+ border: 1px dashed #b3b3b3;
+}
+
+.pebble a {
+ color: #9E9F8E;
+}
+
+.pebble a:visited {
+ color: #9E9F8E;
+}
+
+
+.pebble a:hover {
+ color: #B3BB63; 
+}
+
+/* -------------------------------------------------------- */
+/* INDIVIDUAL WRITING CSS: TWIG                             */
+/* -------------------------------------------------------- */
+
+.twig {
+ background-color: #111933;
+ color: #ec8689;
+ padding: 10px;
+ border: 1px dashed #ec8689;
+}
+
+.twig a {
+ color: #53c6f5;
+}
+
+.twig a:visited {
+ color: #53c6f5;
+}
+
+
+.twig a:hover {
+ color: #387fe9; 
+}
+
+/* ---------------------------------- */
 
 @media (max-width: 800px) {
   .images img {
