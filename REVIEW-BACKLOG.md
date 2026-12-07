@@ -180,6 +180,7 @@ owner considers this format final, so keep it.
   (`/minicomics/MCxx_y.png`, 321 MB for the page) instead of `/minicomics/thumbs/MCxx_y.webp`, so CI made no thumbnails.
   Comics 55–59 and 62 are `.jpg`, which `make_thumbs.py` didn't look for. Links and script fixed same day (see Done log). `site/` is now
   805 MB (715 MB of it `minicomics/`), close to the free plan's 1 GB (see the 11-29 storage note).
+- 2026-12-07 — The sync after PR #14 (`jumpnav-next`) had `conflict_download` on `shared.css` and `minicomics/1.html`: the friend had edited both on Neocities (header nav margin; minicomic 1 now uses `1minicomics.css`), so their copies won and the two-button CSS was lost while the new `jumpnav.js` was uploaded. Live, ↓ was an unstyled button beside the layout (and squeezed it on phones). Restored the JUMP BUTTONS section on branch `jumpnav-css-restore`, keeping the friend's nav margin. `minicomics/1.html` again loads `./jumpnav.js` in `<head>` (a harmless 404; the correct line before `</body>` is also there): left for the friend, since they are editing that page. Lesson: tell the friend before merging a change to `shared.css`, so they don't edit it at the same time.
 
 ## Done log
 
