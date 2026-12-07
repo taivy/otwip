@@ -4,17 +4,15 @@
 :root {
   /* Background Colors: */
   --background-color: #000000;
-  --content-background-color: #080022;
-  --sidebar-background-color: #080022;
+  --content-background-color: #3C2B40;
 
   /* Text Colors: */
-  --text-color: #f324e7;
-  --sidebar-text-color: #f324e7;
-  --link-color: #be51ff;
-  --link-color-hover: #90ec00;
+  --text-color: #F9A4E2;
+  --link-color: #E1ADFF;
+  --link-color-hover: #00EBBC;
 
   /* Borders: */
-  --border: 1px dashed #be51ff;
+  --border: 1px dashed #E1ADFF;
 
   /* Other Settings: */
   --padding: 24px;
@@ -30,5 +28,13 @@ body {
 }
 
 /*-------------------*/
-/*--GALLERY----------*/
+/*     CONTENT       */
+/*-------------------*/
+
+.mc-content {
+  padding: 1em;
+}
+
+/*-------------------*/
+/*     GALLERY       */
 /*-------------------*/

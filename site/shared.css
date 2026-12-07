@@ -358,7 +358,8 @@ nav ul ul li > a {
 /* NAVIGATION IN HEADER */
 
 header nav {
-  margin-bottom: 0;
+  margin-bottom: -0.5em;
+  margin-top: 0.5em;
 }
 
 header nav ul {
@@ -791,24 +792,14 @@ img.zoomable:focus-visible {
 }
 
 /* -------------------------------------------------------- */
-/* JUMP BUTTONS ("back to top" and "next section")          */
+/* BACK TO TOP BUTTON                                       */
 /* -------------------------------------------------------- */
 
-/* Box for the buttons, added by jumpnav.js */
-.jumpnav {
+.jumpnav-top {
   position: fixed;
   right: var(--margin);
   bottom: var(--margin);
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  /* The empty box doesn't block clicks on the page below it, only the buttons take them */
-  pointer-events: none;
-}
-
-.jumpnav button {
-  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -822,22 +813,20 @@ img.zoomable:focus-visible {
   cursor: pointer;
 }
 
-/* A hidden button keeps its place, so "back to top" never slides
-   under a finger that is tapping "next section" */
-.jumpnav button[hidden] {
-  visibility: hidden;
+.jumpnav-top[hidden] {
+  display: none;
 }
 
-.jumpnav button:hover {
+.jumpnav-top:hover {
   color: var(--link-color-hover);
 }
 
-.jumpnav button:focus-visible {
+.jumpnav-top:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 2px;
 }
 
-.jumpnav svg {
+.jumpnav-top svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -848,7 +837,7 @@ img.zoomable:focus-visible {
 }
 
 @media print {
-  .jumpnav {
+  .jumpnav-top {
     display: none;
   }
 }
