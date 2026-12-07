@@ -1,0 +1,34 @@
+@import url("/shared.css");
+
+/* Variables are used like this: var(--text-color) */
+:root {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #080022;
+  --sidebar-background-color: #080022;
+
+  /* Text Colors: */
+  --text-color: #f324e7;
+  --sidebar-text-color: #f324e7;
+  --link-color: #be51ff;
+  --link-color-hover: #90ec00;
+
+  /* Borders: */
+  --border: 1px dashed #be51ff;
+
+  /* Other Settings: */
+  --padding: 24px;
+}
+
+body {
+  background-image: none;
+}
+
+::selection {
+  /* (Text highlighted by the user) */
+  background-color: #080022;
+}
+
+/*-------------------*/
+/*--GALLERY----------*/
+/*-------------------*/

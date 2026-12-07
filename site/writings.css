@@ -50,6 +50,18 @@ a {
   align-items: center;        /* Vertical alignment (center, flex-start, flex-end) */
   justify-content: center;    /* Horizontal alignment (center, flex-start, flex-end) */
   gap: 8px;                   /* Optional spacing if you add an icon */
+  border-radius: 8px;
+  border-color: #F872F2;
+  color: #F872F2;
+  background-color: #170061;
+  font-weight: bold;
+  padding: 1px;
+}
+
+.w-tab button:hover {
+  background-color: #2B00B8;
+  color: #F9B3F9;
+  font-weight: bold;
 }
 
 .tab {
@@ -214,18 +226,18 @@ a {
 /* -------------------------------------------------------- */
 
 .marigold {
- background-color: #393d1c;
- color: #f8f832;
+ background-color: #2A1B14;
+ color: #F7B21D;
  padding: 10px;
- border: 1px dashed #f8f832;
+ border: 1px dashed #F7B21D;
 }
 
 .marigold a {
- color: #ffc634;
+ color: #FFF838;
 }
 
 .marigold a:visited {
- color: #ffc634;
+ color: #FFF838;
 }
 
 
@@ -233,28 +245,39 @@ a {
  color: #ff7300; 
 }
 
+.notmyfault {
+ background: linear-gradient(to right, #F7B21D, #FF4747);
+ background-clip: text;
+ color: transparent; 
+ display: inline-block;
+}
+
 /* -------------------------------------------------------- */
 /* INDIVIDUAL WRITING CSS: MAMBA                            */
 /* -------------------------------------------------------- */
 
 .mamba {
- background-color: #4e212a;
- color: #ec3e3e;
+ background-color: #39181E;
+ color: #F39191;
  padding: 10px;
  border: 1px dashed #ec3e3e;
 }
 
 .mamba a {
- color: #ffc634;
+ color: #dcfd56;
 }
 
 .mamba a:visited {
- color: #ffc634;
+ color: #dcfd56;
 }
 
 
 .mamba a:hover {
- color: #dcfd56; 
+ color: #ffc634; 
+}
+
+.mamba b {
+  color: #BF9BAA;
 }
 
 /* -------------------------------------------------------- */
@@ -262,10 +285,10 @@ a {
 /* -------------------------------------------------------- */
 
 .tigerlily {
- background-color: #292929;
- color: #d08a80;
+ background-color: #1B1B1D;
+ color: #D59990;
  padding: 10px;
- border: 1px dashed #d08a80;
+ border: 1px dashed #FB747D;
 }
 
 .tigerlily a {
@@ -278,11 +301,15 @@ a {
 
 
 .tigerlily a:hover {
- color: #fb535e; 
+ color: #FB747D; 
 }
 
 .tigerlily i {
-  color: #fe607f; 
+  color: #FE607F; 
+}
+
+.tigerlily b {
+  color: #FB747D;
 }
 
 /* -------------------------------------------------------- */
@@ -291,22 +318,26 @@ a {
 
 .basalt {
  background-color: #17161a;
- color: #746d94;
+ color: #A6A1BA;
  padding: 10px;
- border: 1px dashed #746d94;
+ border: 1px dashed #A6A1BA;
 }
 
 .basalt a {
- color: #5045dc;
+ color: #9E98EB;
 }
 
 .basalt a:visited {
- color: #5045dc;
+ color: #9E98EB;
 }
 
 
 .basalt a:hover {
- color: #522e53; 
+ color: #C293C2; 
+}
+
+.basalt b {
+  color: #C293C2;
 }
 
 /* -------------------------------------------------------- */
@@ -315,22 +346,26 @@ a {
 
 .anatase {
  background-color: #202020;
- color: #6e7070;
+ color: #AAAAAC;
  padding: 10px;
- border: 1px dashed #6e7070;
+ border: 1px dashed #AAAAAC;
 }
 
 .anatase a {
- color: #5b5c5c;
+ color: #BBA1E8;
 }
 
 .anatase a:visited {
- color: #5b5c5c;
+ color: #BBA1E8;
 }
 
 
 .anatase a:hover {
- color: #2f2f2f; 
+ color: #D494E5; 
+}
+
+.anatase b {
+  color: #D494E5;
 }
 
 /* -------------------------------------------------------- */
@@ -338,8 +373,8 @@ a {
 /* -------------------------------------------------------- */
 
 .wisteria {
- background-color: #701b47;
- color: #ff529a;
+ background-color: #42102A;
+ color: #EC8DE4;
  padding: 10px;
  border: 1px dashed #ff529a;
 }
@@ -349,12 +384,16 @@ a {
 }
 
 .wisteria a:visited {
- color: #59ffdf;
+ color: #00E6B8;
 }
 
 
 .wisteria a:hover {
- color: #9b6275; 
+ color: #00C79F; 
+}
+
+.wisteria b {
+  color: #D697ED;
 }
 
 /* -------------------------------------------------------- */
@@ -362,10 +401,10 @@ a {
 /* -------------------------------------------------------- */
 
 .binturong {
- background-color: #39232a;
- color: #885a4b;
+ background-color: #29191F;
+ color: #C5A296;
  padding: 10px;
- border: 1px dashed #885a4b;
+ border: 1px dashed #C5A296;
 }
 
 .binturong a {
@@ -373,12 +412,16 @@ a {
 }
 
 .binturong a:visited {
- color: #ffc634;
+ color: #C5BE5E;
 }
 
 
 .binturong a:hover {
- color: #831637; 
+ color: #BEB64B; 
+}
+
+.binturong b {
+  color: #BEB64B;
 }
 
 /* -------------------------------------------------------- */
@@ -386,23 +429,27 @@ a {
 /* -------------------------------------------------------- */
 
 .citrine {
- background-color: #3d3d3d;
- color: #e4ab7a;
+ background-color: #303030;
+ color: #E7B488;
  padding: 10px;
- border: 1px dashed #e4ab7a;
+ border: 1px dashed #E7B488;
 }
 
 .citrine a {
- color: #c07360;
+ color: #DFB4AA;
 }
 
 .citrine a:visited {
- color: #c07360;
+ color: #F4AEAE;
 }
 
 
 .citrine a:hover {
- color: #b6182b; 
+ color: #F297A2; 
+}
+
+.citrine b {
+  color: #F297A2;
 }
 
 /* -------------------------------------------------------- */
@@ -410,10 +457,10 @@ a {
 /* -------------------------------------------------------- */
 
 .albacore {
- background-color: #231a42;
- color: #5fadad;
+ background-color: #1D1637;
+ color: #6BB3B3;
  padding: 10px;
- border: 1px dashed #5fadad;
+ border: 1px dashed #6BB3B3;
 }
 
 .albacore a {
@@ -459,9 +506,9 @@ a {
 
 .twig {
  background-color: #111933;
- color: #ec8689;
+ color: #EC9788;
  padding: 10px;
- border: 1px dashed #ec8689;
+ border: 1px dashed #EC9788;
 }
 
 .twig a {
@@ -474,7 +521,11 @@ a {
 
 
 .twig a:hover {
- color: #387fe9; 
+ color: #71A3EF; 
+}
+
+.twig b {
+  color: #F8B487;
 }
 
 /* ---------------------------------- */
