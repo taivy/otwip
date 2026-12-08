@@ -414,6 +414,100 @@ header nav ul ul li a {
 }
 
 /* -------------------------------------------------------- */
+/* SEARCH BOX                                               */
+/* -------------------------------------------------------- */
+
+/* search.js puts the box inside the header <nav>, before the menu, and
+   gives the nav the class "has-search". The box and the menu are one
+   centred row; when they don't fit, the menu wraps below the box */
+header nav.has-search {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em var(--margin);
+}
+
+.site-search {
+  margin: 0;
+  /* Can shrink on very narrow screens */
+  max-width: 100%;
+}
+
+/* The rounded box (magnifier + text field) */
+.site-search label {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.8em;
+  color: var(--link-color);
+  background: var(--content-background-color);
+  border: var(--border);
+  border-radius: var(--round-borders);
+  cursor: text;
+}
+
+.site-search label:focus-within {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.site-search svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.site-search input {
+  width: 11em;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  /* Phones zoom in on text fields with text smaller than 16px */
+  font-size: max(1em, 16px);
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  appearance: none;
+}
+
+.site-search input::placeholder {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+/* The "x" that empties the field, in the link colour */
+.site-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.4em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+}
+
+/* Phones: the box on its own row taking the full width */
+@media (max-width: 800px) {
+  .site-search {
+    flex-basis: 100%;
+  }
+
+  .site-search input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* -------------------------------------------------------- */
 /* CONTENT */
 /* -------------------------------------------------------- */
 

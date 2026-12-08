@@ -120,6 +120,24 @@ owner considers this format final, so keep it.
 
 - [ ] Search is possible on Neocities, but it has to run in the visitor's browser. Right now there are `#search-form` styles and no search. The friend said it "slides into the template" and "works off file names", so **first ask which script or tutorial they plan to use**. A filename search still needs a list of pages from somewhere.
   Options: (a) a hand-written or generated JSON/JS index of pages with title, URL, tags and summary, searched in JS; (b) Pagefind (full text, built locally, but check the file types against the free-plan whitelist); (c) Google Programmable Search or a DuckDuckGo `site:` box (easiest, but it has ads, sends visitors off-site, and only finds pages after they're indexed). Text inside comic images is never searchable without transcripts. Decide whether excerpts may show spoilers.
+  - 2026-12-07 — Friend's answer: the box goes to the left of the menu, in the same row, and the search could read the
+    page list they wrote on `/directory.html` (every entry is an `.index-list a`, its kind in `.page-ref`). That is option (a),
+    with `directory.html` as the index, fetched in the browser.
+  - [x] Slice 1, UI only (2026-12-07, branch `search-bar`): new `/search.js` puts a `<form role="search">` (magnifier + text
+    field, all one `<label>`) at the start of the header `<nav>` and gives the nav the class `has-search`. CSS section SEARCH BOX
+    in `shared.css` (theme colours, dashed border, clear × in the link colour). The nav is a wrapping flex row, so the box and
+    the menu are centred together and the menu wraps below the box when they don't fit (about 1060px wide now). At 800px and
+    below (the site's phone breakpoint) the box always has its own row and takes the full width. This is a
+    breakpoint-free version of an earlier 3-column grid with a 1100px breakpoint, which kept the menu exactly centred but
+    depended on the menu's width. Box height = one text line (line-height 1.2, like the menu links) + 0.25em padding, as tall
+    as a menu link. Enter does nothing yet: `siteSearch()` in `search.js` is a stub that logs to the console.
+    `<script src="/search.js">` added before `</body>` on the 36 pages with a menu (not `not_found.html`; `credits.html`
+    came with the 12-08 sync and got it when rebasing).
+    Checked in headless Chrome: 320–1600px on foxglove, all 35 pages at 390/1000/1366. Header height is unchanged when the
+    box fits in the menu row (directory +8px, from its 5px border) and ~36px taller when it doesn't; the menu's line breaks
+    are unchanged. Tab order, magnifier click, Enter and × work; no new console errors.
+  - [ ] Slice 2: the search itself (read `/directory.html`, match, show results). The unused `#search-form`/`#search-input`
+    rules in `prologue/style.css` can go then.
 
 ---
 
@@ -181,6 +199,18 @@ owner considers this format final, so keep it.
   Comics 55–59 and 62 are `.jpg`, which `make_thumbs.py` didn't look for. Links and script fixed same day (see Done log). `site/` is now
   805 MB (715 MB of it `minicomics/`), close to the free plan's 1 GB (see the 11-29 storage note).
 - 2026-12-07 — The sync after PR #14 (`jumpnav-next`) had `conflict_download` on `shared.css` and `minicomics/1.html`: the friend had edited both on Neocities (header nav margin; minicomic 1 now uses `1minicomics.css`), so their copies won and the two-button CSS was lost while the new `jumpnav.js` was uploaded. Live, ↓ was an unstyled button beside the layout (and squeezed it on phones). Restored the JUMP BUTTONS section on branch `jumpnav-css-restore`, keeping the friend's nav margin. `minicomics/1.html` again loads `./jumpnav.js` in `<head>` (a harmless 404; the correct line before `</body>` is also there): left for the friend, since they are editing that page. Lesson: tell the friend before merging a change to `shared.css`, so they don't edit it at the same time.
+- 2026-12-07 — §4's first bullet may not apply any more: foxglove at 820/1100/1280px has no sideways scroll, because `body`
+  is `display: flex`, so `.layout` (width 1300px) shrinks to fit. Re-check before fixing.
+- 2026-12-08 — `index.html`, `directory.html` and `minicomics.html` have no `<!DOCTYPE html>`, so browsers render them in
+  quirks mode (small layout differences from the other pages, e.g. no gap under inline images). Add the doctype line.
+- 2026-12-08 — The header's menu row sits below the middle: 8px above, 16px below on index at 1366px (the search box's
+  border makes it visible). Causes: `header nav { margin-top: 0.5em; margin-bottom: -0.5em }` (8px above, 24 − 8 = 16px
+  below), plus a 6–7px text-line gap under the inline logo on the 32 pages with a doctype. Tried on `search-bar`:
+  margins `calc(var(--padding) / ±2)` + `.header-title img { display: block }` (12/12 or 13/13 on all pages). Reverted
+  for now.
+- 2026-12-09 — `epilogue/foxglove/gallery.html` (syncs `3e953f6`, `6440288`, new collapsible `.gallery-toggle` sections)
+  links 200 zine images; 162 of them (BR, HH, LR pages) are not in `site/zines/` and are 404 on the live site too. Not
+  uploaded yet? Ask the friend.
 
 ## Done log
 
