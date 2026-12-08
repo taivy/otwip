@@ -142,6 +142,11 @@ header {
   height: auto;
 }
 
+/* Logo: display as block, so that it has no text-line gap under it */
+.header-title img {
+  display: block;
+}
+
 /* -------------------------------------------------------- */
 /* SIDEBARS */
 /* -------------------------------------------------------- */
@@ -358,8 +363,8 @@ nav ul ul li > a {
 /* NAVIGATION IN HEADER */
 
 header nav {
-  margin-bottom: -0.5em;
-  margin-top: 0.5em;
+  margin-bottom: calc(var(--padding) / -2);
+  margin-top: calc(var(--padding) / 2);
 }
 
 header nav ul {
