@@ -434,8 +434,12 @@ header nav.has-search {
 }
 
 .site-search {
+  /* Spacing of the box, also used by the results under it */
+  --search-gap: 0.4em;
+  --search-padding: 0.25em 0.8em;
+  /* The results are placed under the box */
+  position: relative;
   margin: 0;
-  /* Can shrink on very narrow screens */
   max-width: 100%;
 }
 
@@ -443,8 +447,8 @@ header nav.has-search {
 .site-search label {
   display: flex;
   align-items: center;
-  gap: 0.4em;
-  padding: 0.25em 0.8em;
+  gap: var(--search-gap);
+  padding: var(--search-padding);
   color: var(--link-color);
   background: var(--content-background-color);
   border: var(--border);
@@ -493,11 +497,80 @@ header nav.has-search {
   appearance: none;
   width: 0.7em;
   height: 0.7em;
-  margin-left: 0.4em;
+  margin-left: var(--search-gap);
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
   cursor: pointer;
+}
+
+.site-search .site-search-results {
+  position: absolute;
+  top: calc(100% + var(--search-gap));
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  width: max-content;
+  max-width: 30em;
+  padding: var(--search-gap);
+  color: var(--text-color);
+  background: var(--content-background-color);
+  border: var(--border);
+  border-radius: calc(var(--round-borders) / 2);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+  text-align: left;
+}
+
+.site-search .site-search-results[hidden] {
+  display: none;
+}
+
+.site-search .site-search-results ul {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-search .site-search-results li > * {
+  display: block;
+  padding: var(--search-padding);
+  color: var(--link-color);
+  text-decoration: none;
+  border-radius: calc(var(--round-borders) / 4);
+}
+
+.site-search .site-search-results a:hover,
+.site-search .site-search-results a:focus {
+  color: var(--link-color-hover);
+  background: color-mix(in srgb, var(--link-color) 20%, transparent);
+  outline: none;
+}
+
+.site-search .site-search-results span {
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+.site-search .site-search-results em {
+  font-size: 0.8em;
+}
+
+/* The grey note under a result, like "Epilogue (character)" */
+.site-search .site-search-results small {
+  display: block;
+  font-size: 0.8em;
+  color: var(--text-color);
+}
+
+/* "No results" and "X more" */
+.site-search .site-search-results p {
+  margin: var(--search-padding);
+  font-size: 0.8em;
+}
+
+.site-search .site-search-results p:empty {
+  display: none;
 }
 
 /* Phones: the box on its own row taking the full width */
@@ -509,6 +582,13 @@ header nav.has-search {
   .site-search input {
     flex: 1;
     width: auto;
+  }
+
+  /* Results exactly as wide as the box */
+  .site-search .site-search-results {
+    right: 0;
+    width: auto;
+    max-width: none;
   }
 }
 
