@@ -707,15 +707,19 @@ main h6 {
 }
 
 .image-left {
+  display: grid;
   float: left;
   padding: 15px;
+  width: 300px;
   max-width: auto;
   max-height: auto;
 }
 
 .image-right {
+  display: grid;
   float: right;
   padding: 15px;
+  width: 300px;
   max-width: auto;
   max-height: auto;
 }
@@ -724,6 +728,20 @@ main h6 {
   display: grid;
   margin: 1px;
 }
+
+.img-wrapper-left {
+  display: grid;
+  margin: 1px;
+  float: left;
+}
+
+
+.img-wrapper-right {
+  display: grid;
+  margin: 1px;
+  float: right;
+}
+
 
 /* -------------------------------------------------------- */
 /* CARD GRID (cast list)                                    */
