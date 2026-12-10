@@ -30,9 +30,8 @@ body {
 
 ::selection {
   /* (Text highlighted by the user) */
-  background-color: #080022;
+  background-color: #1b0d4a;
 }
-
 
 /* Links: no underline */
 a {
