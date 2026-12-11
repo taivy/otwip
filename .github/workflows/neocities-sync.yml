@@ -45,6 +45,18 @@ jobs:
             python scripts/neocities_sync.py   # uploads the new thumbnails
           fi
 
+      # Adds the shared scripts (search box, picture zoom, ...) to pages that
+      # are missing them, new pages made on Neocities included. Which scripts go
+      # on which pages is set in site/page-scripts.txt, which can be edited on
+      # Neocities too. A problem here must not block the sync.
+      - name: Add missing scripts to pages
+        continue-on-error: true
+        env:
+          NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          python scripts/add_page_scripts.py
+          python scripts/neocities_sync.py   # uploads the pages it changed, if any
+
       - name: Commit sync results
         run: |
           git config user.name "neocities-sync[bot]"
@@ -54,8 +66,8 @@ jobs:
             echo "Nothing to commit."
             exit 0
           fi
-          # Files under site/ changed only if something came down from Neocities
-          # or new thumbnails were made.
+          # Files under site/ changed only if something came down from Neocities,
+          # new thumbnails were made or scripts were added to pages.
           # A state-only change means the repo's files were uploaded to Neocities.
           if git diff --cached --quiet -- site; then
             msg="Sync to Neocities (record uploaded files)"
