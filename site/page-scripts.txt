@@ -1,0 +1,76 @@
+# Scripts that get added to pages automatically
+#
+# Automatic site's sync adds a script's line before </body>
+# on each page that should have it but doesn't yet. It only adds lines:
+# never removes or changes anything already on a page.
+#
+# Each [/name.js] below is one script, with these settings under it:
+#   pages    which pages get it (see the examples below). Without this
+#            line, every page gets it.
+#   skip     pages that don't get it, written the same way as pages
+#   only if  only pages that have this text somewhere in their HTML
+#   comment  a note put above the script's line, to say what it does
+#
+# A page is written as its file name with the folder it's in, like in the
+# Neocities file list: prologue/cast.html. Capital letters matter:
+# prologue/Colony.html, not prologue/colony.html. The page's address copied
+# from the browser works too: https://otwip.neocities.org/prologue/cast
+# A * means "anything", so e.g. prologue/* is every page in that folder.
+#
+# Examples of pages (skip works the same way):
+#
+#   Every page on the site:
+#     pages = *
+#   Just the home page:
+#     pages = index.html
+#   Just one page:
+#     pages = gallery.html
+#   One page inside a folder:
+#     pages = prologue/cast.html
+#   Several pages, separated by commas:
+#     pages = gallery.html, vortex.html, epilogue/cast.html
+#   Every page in the minicomics folder (1.html, 2.html, ...):
+#     pages = minicomics/*
+#   Every page in the folder (e.g. 1.html, 2.html, ... in the minicomics folder), 
+#   and in the folders inside it (so e.g. epilogue/foxglove/gallery.html too):
+#     pages = epilogue/*, minicomics/*
+#   The cast.html page in every folder (prologue and epilogue):
+#     pages = */cast.html
+#   The minicomics page and every comic in the minicomics folder:
+#     pages = minicomics.html, minicomics/*
+#   Every page except the "page not found" page and comics in minicomics folder:
+#     pages = *
+#     skip = not_found.html, minicomics/*
+#   A long list, one page per line (the page lines are indented):
+#     pages =
+#         gallery.html
+#         vortex.html
+#         prologue/Colony.html
+#
+# To keep a script off a single page, you can also leave its line on that
+# page but inside a comment, instead of deleting it
+# (if it's deleted, the script would add it again, but it skips ones in HTML comments):
+#   <!-- <script src="/search.js"></script> -->
+#
+# Lines starting with # (like these) are notes. If this file has a mistake,
+# nothing gets added anywhere until it's fixed.
+
+[/marquee.js]
+pages = *
+only if = marquee-content
+comment = Same scroll speed for every marquee
+
+[/imgbox.js]
+pages = *
+skip = not_found.html
+comment = Click a picture to see it full size
+
+[/jumpnav.js]
+pages = *
+skip = not_found.html
+comment = Buttons to jump to top and to the next section
+
+[/search.js]
+pages = *
+skip = not_found.html
+comment = Search box next to the menu
