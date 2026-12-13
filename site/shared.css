@@ -564,7 +564,15 @@ header nav.has-search {
   color: var(--text-color);
 }
 
-/* "No results" and "X more" */
+/* "See all N results", it links to the results page (search.html) */
+.site-search .site-search-results .site-search-all {
+  margin-top: var(--search-gap);
+  padding-top: var(--search-gap);
+  border-top: var(--border);
+  font-size: 0.8em;
+}
+
+/* "No results" */
 .site-search .site-search-results p {
   margin: var(--search-padding);
   font-size: 0.8em;
@@ -591,6 +599,36 @@ header nav.has-search {
     width: auto;
     max-width: none;
   }
+}
+
+/* -------------------------------------------------------- */
+/* SEARCH RESULTS PAGE                                      */
+/* -------------------------------------------------------- */
+
+#search-page-results ul {
+  padding: 0;
+  list-style: none;
+}
+
+#search-page-results li {
+  margin-bottom: 0.75em;
+}
+
+/* A page that isn't made yet */
+#search-page-results li > span {
+  opacity: 0.6;
+}
+
+/* "coming soon" */
+#search-page-results em {
+  font-size: 0.8em;
+}
+
+/* The note under a result, like "Epilogue (character)" */
+#search-page-results small {
+  display: block;
+  font-size: 0.8em;
+  color: var(--text-color);
 }
 
 /* -------------------------------------------------------- */
