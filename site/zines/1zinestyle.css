@@ -1,0 +1,67 @@
+@import url("/shared.css");
+
+/* Variables are used like this: var(--text-color) */
+:root {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #3C2B40;
+
+  /* Text Colors: */
+  --text-color: #F9A4E2;
+  --link-color: #E1ADFF;
+  --link-color-hover: #00EBBC;
+
+  /* Borders: */
+  --border: 1px dashed #E1ADFF;
+
+  /* Other Settings: */
+  --padding: 24px;
+}
+
+/*-------------------*/
+/*     BRAINS        */
+/*-------------------*/
+
+.brains {
+  /* Background Colors: */
+  --background-color: #001116;
+  --content-background-color: #001c1d;
+
+  /* Text Colors: */
+  --text-color: #c9ff00;
+  --link-color: #20bd60;
+  --link-color-hover: #456734;
+  --bold-text-color: #456734;
+
+  strong, b {
+  color: var(--bold-text-color);
+  }
+
+  /* Borders: */
+  --border: 1px dashed #c9ff00;
+
+  /* Other Settings: */
+  --padding: 24px;
+  --border: 1px dashed #c9ff00;
+}
+
+
+/*------------ GENERAL CSS (APPLIES TO ALL) ------------*/
+
+body {
+  background-image: none;
+  
+}
+
+::selection {
+  /* (Text highlighted by the user) */
+  background-color: #080022;
+}
+
+/*-------------------*/
+/*     CONTENT       */
+/*-------------------*/
+
+.zine-content {
+  padding: 1em;
+}
