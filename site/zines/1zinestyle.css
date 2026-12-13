@@ -31,7 +31,7 @@
   --text-color: #c9ff00;
   --link-color: #20bd60;
   --link-color-hover: #456734;
-  --bold-text-color: #456734;
+  --bold-text-color: #21ac44;
 
   strong, b {
   color: var(--bold-text-color);
