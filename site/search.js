@@ -10,9 +10,11 @@
 // It searches the links on the Index page (/directory.html), so anything
 // added there is immediately searchable. Results show up under the box while
 // typing; links to pages that aren't made yet show as "coming soon".
+// Enter opens the results page (/search.html), which lists every result.
 
 // The page with the list of everything on the site, used to find results
 const SEARCH_INDEX_URL = "/directory.html";
+const SEARCH_PAGE_URL = "/search.html";
 // How many results to show at once
 const SEARCH_MAX_RESULTS = 8;
 // Search once typing pauses this long (milliseconds)
@@ -21,6 +23,8 @@ const SEARCH_DELAY = 200;
 const searchForm = document.createElement("form");
 searchForm.className = "site-search";
 searchForm.setAttribute("role", "search");
+// Enter sends the query text to the results page like /search.html?q=...
+searchForm.action = SEARCH_PAGE_URL;
 searchForm.innerHTML =
   "<label>" +
   '<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="4.2" cy="4.2" r="3"/><path d="M6.4 6.4 9 9"/></svg>' +
@@ -50,12 +54,10 @@ searchInput.addEventListener("input", () => {
   searchTimer = setTimeout(showSearchResults, SEARCH_DELAY);
 });
 
-// Enter opens the first result
-searchForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  clearTimeout(searchTimer);
-  await showSearchResults();
-  if (!searchResults.hidden) searchResults.querySelector("a")?.click();
+// Enter goes to the results page (set by the form's action), unless the box
+// is empty
+searchForm.addEventListener("submit", (event) => {
+  if (!searchInput.value.trim()) event.preventDefault();
 });
 
 // Arrow keys move between the text field and the results (and open them
@@ -98,23 +100,34 @@ async function showSearchResults() {
   // Typed on, or left the box, while waiting: a newer search takes over
   if (searchInput.value !== query || !searchForm.contains(document.activeElement)) return;
 
-  searchResults.querySelector("ul").replaceChildren(
-    ...shown.map((page, i) => {
-      // A page that exists is a link; one that isn't made yet is plain text
-      const name = searchElement(made[i] ? "a" : "span", page.title);
-      if (made[i]) name.href = page.url;
-      else name.append(" ", searchElement("em", "coming soon"));
-      if (page.note) name.append(searchElement("small", page.note));
-      const item = document.createElement("li");
-      item.append(name);
-      return item;
-    }),
-  );
-  searchResults.querySelector("p").textContent =
-    found.length === 0 ? "No results"
-    : found.length > shown.length ? found.length - shown.length + " more, type more to narrow it down"
-    : "";
+  const items = shown.map((page, i) => searchResultItem(page, made[i]));
+  if (found.length > shown.length) {
+    const all = searchElement("a", "See all " + found.length + " results");
+    all.href = searchPageLink(query);
+    const item = document.createElement("li");
+    item.className = "site-search-all";
+    item.append(all);
+    items.push(item);
+  }
+  searchResults.querySelector("ul").replaceChildren(...items);
+  searchResults.querySelector("p").textContent = found.length === 0 ? "No results" : "";
   searchResults.hidden = false;
+}
+
+// One result: a link to the page with the grey note under it. A page that
+// isn't made yet is plain text with "coming soon"
+function searchResultItem(page, exists) {
+  const el = searchElement(exists ? "a" : "span", page.title);
+  if (exists) el.href = page.url;
+  else el.append(" ", searchElement("em", "coming soon"));
+  if (page.note) el.append(searchElement("small", page.note));
+  const item = document.createElement("li");
+  item.append(el);
+  return item;
+}
+
+function searchPageLink(query) {
+  return SEARCH_PAGE_URL + "?q=" + encodeURIComponent(query.trim());
 }
 
 // The Index's links, loaded once
@@ -198,4 +211,32 @@ function searchElement(tag, text) {
   const element = document.createElement(tag);
   element.textContent = text;
   return element;
+}
+
+const searchPage = document.getElementById("search-page-results");
+if (searchPage) showSearchPage(new URLSearchParams(location.search).get("q") || "");
+
+async function showSearchPage(query) {
+  query = query.trim();
+  // Keep the search text in the box
+  searchInput.value = query;
+  const summary = searchElement("p", "Searching...");
+  searchPage.replaceChildren(summary);
+  if (!query) {
+    summary.textContent = "Type the query in the search box above";
+    return;
+  }
+
+  const found = findSearchResults(await loadSearchIndex(), query);
+  const pagesExist = await Promise.all(found.map((page) => searchPageExists(page.url)));
+  if (found.length === 0) {
+    const index = searchElement("a", "Index");
+    index.href = SEARCH_INDEX_URL;
+    summary.replaceChildren('No results for "' + query + '". Try another query, or look in the index page: ', index);
+    return;
+  }
+  summary.textContent = found.length + (found.length === 1 ? " result" : " results");
+  const list = document.createElement("ul");
+  list.append(...found.map((page, i) => searchResultItem(page, pagesExist[i])));
+  searchPage.append(list);
 }
