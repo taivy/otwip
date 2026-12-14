@@ -42,7 +42,9 @@ a {
 
 .w-tab {
  display: flex;
+ flex-wrap: wrap;
  justify-content: center;
+ gap: 8px;
 }
 
 .w-tab button {
@@ -55,7 +57,7 @@ a {
   color: #F872F2;
   background-color: #170061;
   font-weight: bold;
-  padding: 1px;
+  padding: 6px 14px;
 }
 
 .w-tab button:hover {
