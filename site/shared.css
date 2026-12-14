@@ -705,6 +705,8 @@ main hr {
 
 section {
   padding: 7px;
+  overflow: hidden;
+  gap: 1rem;
 }
 
 /* HEADINGS: */
