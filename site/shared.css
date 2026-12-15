@@ -719,6 +719,7 @@ main h5,
 main h6 {
   font-family: var(--heading-font);
   margin-bottom: 0;
+  margin-top: 0;
   line-height: 1.5;
 }
 
@@ -835,19 +836,21 @@ main h6 {
 .image-left {
   display: grid;
   float: left;
-  padding: 15px;
+  padding: 5px;
   width: 300px;
   max-width: auto;
   max-height: auto;
+  margin-right: 0.5em;
 }
 
 .image-right {
   display: grid;
   float: right;
-  padding: 15px;
+  padding: 5px;
   width: 300px;
   max-width: auto;
   max-height: auto;
+  margin-left: 0.5em;
 }
 
 .img-wrapper {

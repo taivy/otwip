@@ -72,6 +72,30 @@
   --border: 1px dashed #33cbf5;
 }
 
+/*-----------------------------*/
+/*           DEVIL             */
+/*-----------------------------*/
+
+.devil {
+  /* Background Colors: */
+  --background-color: #121212;
+  --content-background-color: #1b1b1b;
+
+  /* Text Colors: */
+  --text-color: #dedede;
+  --link-color: #8ea5bd;
+  --link-color-hover: #f2b963;
+  --bold-text-color: #d1c7b4;
+
+  strong, b {
+  color: var(--bold-text-color);
+  }
+
+  /* Other Settings: */
+  --padding: 24px;
+  --border: 1px dashed #dedede;
+}
+
 /*------------ GENERAL CSS (APPLIES TO ALL) ------------*/
 
 body {
