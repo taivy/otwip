@@ -210,7 +210,8 @@ aside hr {
   background: rgba(0, 0, 0, 0.1);
   padding: 8px;
   margin: 1em 0;
-  border-radius: 10px;
+  border-bottom: 0;
+  border-radius: 7px;
   overflow: hidden;
 }
 
