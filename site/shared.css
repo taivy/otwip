@@ -228,7 +228,6 @@ aside hr {
   gap: 1rem; /* Optional spacing between columns and rows */
   border: none;
   justify-content: center;
-  min-height: 300px;
   height: auto;
 }
 
@@ -828,7 +827,7 @@ main h6 {
 .images img {
   width: 100%;
   height: auto;
-  padding: 5px;
+  padding: 7px;
   margin: 0;
   overflow: hidden;
 }
@@ -836,7 +835,7 @@ main h6 {
 .image-left {
   display: grid;
   float: left;
-  padding: 5px;
+  padding: 7px;
   width: 300px;
   max-width: auto;
   max-height: auto;
@@ -846,7 +845,7 @@ main h6 {
 .image-right {
   display: grid;
   float: right;
-  padding: 5px;
+  padding: 7px;
   width: 300px;
   max-width: auto;
   max-height: auto;
@@ -862,6 +861,7 @@ main h6 {
   display: grid;
   margin: 1px;
   float: left;
+  align-content: center;
 }
 
 
@@ -869,6 +869,7 @@ main h6 {
   display: grid;
   margin: 1px;
   float: right;
+  align-content: center;
 }
 
 
