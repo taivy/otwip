@@ -1049,6 +1049,11 @@ img.zoomable:focus-visible {
   gap: var(--margin);
 }
 
+/* Wrapper around the picture, scrolls when the picture is zoomed in */
+.imgbox-view {
+  overflow: auto;
+}
+
 .imgbox img {
   display: block;
   max-width: 100%;
@@ -1056,6 +1061,14 @@ img.zoomable:focus-visible {
   max-height: calc(95vh - 8em);
   width: auto;
   height: auto;
+  cursor: zoom-in;
+}
+
+/* Class "zoomed" is set by imgbox.js */
+.imgbox img.zoomed {
+  transform: scale(2);  /* 2 is zoom factor */
+  transform-origin: 0 0;
+  cursor: zoom-out;
 }
 
 .imgbox-close {
