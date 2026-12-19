@@ -42,13 +42,24 @@ const imgboxCaption = imgbox.querySelector(".imgbox-caption");
 
 function openImgbox(img) {
   const text = img.alt || img.closest("[title]")?.title || "";
+  // The box opens the full-size picture (img.src), not the small thumb that pages
+  // with srcset show (made by scripts/make_thumbs.py). The full-size image
+  // can take some time to download, so until then the box shows the thumb,
+  // set as the background of the imgbox's <img> and stretched to its size. When the
+  // full-size image loads, it's drawn on top of background, so it's hidden by it
   imgboxImage.src = img.src;
+  // img.currentSrc is the thumb until the full-size picture loads
+  imgboxImage.style.background = `url("${img.currentSrc}") 0 0 / 100% 100%`;
   imgboxImage.alt = text;
   imgboxCaption.textContent = text;
   imgboxCaption.hidden = text === "";
   imgbox.setAttribute("aria-label", text || "Full size picture");
   imgbox.showModal();
 }
+
+// Remove the fallback thumb from full-size image once it has loaded,
+// so it doesn't show through the picture's transparent parts
+imgboxImage.addEventListener("load", () => imgboxImage.style.removeProperty("background"));
 
 // Close with the "X" button
 imgbox.querySelector(".imgbox-close").addEventListener("click", () => imgbox.close());
