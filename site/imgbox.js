@@ -43,13 +43,14 @@ const imgboxCaption = imgbox.querySelector(".imgbox-caption");
 function openImgbox(img) {
   const text = img.alt || img.closest("[title]")?.title || "";
   // The box opens the full-size picture (img.src), not the small thumb that pages
-  // with srcset show (made by scripts/make_thumbs.py). The full-size image
-  // can take some time to download, so until then the box shows the thumb,
-  // set as the background of the imgbox's <img> and stretched to its size. When the
-  // full-size image loads, it's drawn on top of background, so it's hidden by it
+  // with srcset show (img.currentSrc, made by scripts/make_thumbs.py). The full-size
+  // image can take some time to download. Until it loads, the thumb with class
+  // "loading" is shown instead, stretched to the size the full-size image
+  // will have, from the thumb's proportions
   imgboxImage.src = img.src;
-  // img.currentSrc is the thumb until the full-size picture loads
-  imgboxImage.style.background = `url("${img.currentSrc}") 0 0 / 100% 100%`;
+  imgboxImage.style.setProperty("--thumb", `url("${img.currentSrc}")`);
+  imgboxImage.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
+  imgboxImage.classList.toggle("loading", !imgboxImage.complete);
   imgboxImage.alt = text;
   imgboxCaption.textContent = text;
   imgboxCaption.hidden = text === "";
@@ -57,9 +58,9 @@ function openImgbox(img) {
   imgbox.showModal();
 }
 
-// Remove the fallback thumb from full-size image once it has loaded,
-// so it doesn't show through the picture's transparent parts
-imgboxImage.addEventListener("load", () => imgboxImage.style.removeProperty("background"));
+// Once the full-size image has loaded, its own size sets the box's size, and the
+// thumb is removed so it doesn't show through the picture's transparent parts
+imgboxImage.addEventListener("load", () => imgboxImage.classList.remove("loading"));
 
 // Close with the "X" button
 imgbox.querySelector(".imgbox-close").addEventListener("click", () => imgbox.close());

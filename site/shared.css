@@ -1064,6 +1064,15 @@ img.zoomable:focus-visible {
   cursor: zoom-in;
 }
 
+/* Class "loading" is set by imgbox.js while the full-size picture loads. The box
+   shows the thumb (by --thumb, if the page uses srcset), stretched to the
+   size the full picture will have, from its proportions (--ratio) */
+.imgbox img.loading {
+  width: calc((95vh - 8em) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  background: var(--thumb) 0 0 / 100% 100%;
+}
+
 /* Class "zoomed" and the zoom itself are set by imgbox.js */
 .imgbox img.zoomed {
   transform-origin: 0 0;
