@@ -11,10 +11,16 @@
 // The caption under the image is image's alt text or the title of the box around it
 //
 // Click on the picture in the box zooms it in, second click zooms out.
+// Pinch on a trackpad or Ctrl + mouse wheel zooms in and out smoothly.
 // Drag the zoomed picture with the mouse to move it
 
 // CSS selector to exclude images
 const IMGBOX_SKIP = "header, a, .marquee, .sidebar-marquee, .no-zoom, [aria-hidden='true'], .imgbox";
+
+// How many times bigger a click makes the picture, and the most that pinch or
+// Ctrl + mouse wheel can zoom it in (1 is the size the box opens with)
+const IMGBOX_CLICK_ZOOM = 2;
+const IMGBOX_MAX_ZOOM = 4;
 
 // Build the modal markup: <dialog> box, close button, zoomed picture (in a box that
 // scrolls when it's zoomed in) and caption;
@@ -89,34 +95,56 @@ imgboxImage.addEventListener("pointermove", (event) => {
 // Mouse button released -> reset drag
 imgboxImage.addEventListener("lostpointercapture", () => (imgboxDragStart = null));
 
+// Current zoom of the picture, 1 is the size the box opens with
+let imgboxZoom = 1;
+
+// Zoom the picture to "zoom" times the size the box opens with, keeping the
+// spot under the pointer (at x, y on the screen) in place
+function zoomImgbox(zoom, x, y) {
+  // Where the pointer is inside the box
+  const box = imgboxView.getBoundingClientRect();
+  const pointerX = x - box.left;
+  const pointerY = y - box.top;
+  // The spot under the pointer is (scrollLeft + pointerX) from the picture's left
+  // edge. The picture grows from its top left corner, so after zooming the spot
+  // is (zoom / imgboxZoom) times as far from that edge. To keep it under the
+  // pointer, scroll the box so that it's again pointerX from the box's edge:
+  // scrollLeft = (scrollLeft + pointerX) * zoom / imgboxZoom - pointerX.
+  // Same for top. E.g. from 1x (nothing scrolled) to 2x, a spot 300px from the
+  // edge moves to 600px: scroll by 300
+  const left = (imgboxView.scrollLeft + pointerX) * zoom / imgboxZoom - pointerX;
+  const top = (imgboxView.scrollTop + pointerY) * zoom / imgboxZoom - pointerY;
+  imgboxZoom = zoom;
+  imgboxImage.style.transform = `scale(${zoom})`;
+  imgboxImage.classList.toggle("zoomed", zoom > 1);
+  imgboxView.scrollLeft = left;
+  imgboxView.scrollTop = top;
+}
+
 // Click the picture to zoom in, keeping the clicked spot under the pointer;
 // click again to zoom back out
 imgboxImage.addEventListener("click", (event) => {
   // Mouse release after dragging is not a click (but "click" event is both for press and release)
   if (imgboxDragged) return;
-  // Read the click position before zooming: the browser would measure it on
-  // the zoomed picture otherwise
-  const { offsetX, offsetY } = event;
-  if (imgboxImage.classList.toggle("zoomed")) {
-    // How much the picture grew: its size on screen (zoomed) divided by its
-    // size before zooming. The zoom itself is set in shared.css (.imgbox img.zoomed)
-    const zoom = imgboxImage.getBoundingClientRect().width / imgboxImage.offsetWidth;
-    // The picture grows from its top left corner, so a spot clicked offsetX
-    // from the left edge moves to offsetX * zoom. Before zooming it was offsetX
-    // from the left edge of the box (nothing was scrolled yet), so to keep it
-    // there under the pointer the box scrolls by the difference:
-    // offsetX * zoom - offsetX = offsetX * (zoom - 1). Same for top and offsetY.
-    // E.g. at 2x zoom, a spot 300px from the edge moves to 600px: scroll by 300
-    imgboxView.scrollLeft = offsetX * (zoom - 1);
-    imgboxView.scrollTop = offsetY * (zoom - 1);
-  }
+  zoomImgbox(imgboxZoom > 1 ? 1 : IMGBOX_CLICK_ZOOM, event.clientX, event.clientY);
+});
+
+// Pinch on a trackpad or Ctrl + mouse wheel zooms in and out smoothly. Browsers
+// send both as a "wheel" event with ctrlKey; a plain wheel still scrolls
+imgboxImage.addEventListener("wheel", (event) => {
+  if (!event.ctrlKey) return;
+  // Stop the browser from zooming the whole page instead
+  event.preventDefault();
+  // Browsers set deltaY of a pinch so that this is how much the fingers zoomed
+  const zoom = imgboxZoom * Math.exp(-event.deltaY / 100);
+  zoomImgbox(Math.min(Math.max(zoom, 1), IMGBOX_MAX_ZOOM), event.clientX, event.clientY);
 });
 
 // Discard the img after closing, so it doesn't reappear in other img box on
 // opening, and zoom back out
 imgbox.addEventListener("close", () => {
   imgboxImage.removeAttribute("src");
-  imgboxImage.classList.remove("zoomed");
+  zoomImgbox(1, 0, 0);
 });
 
 document.querySelectorAll("img").forEach((img) => {

@@ -1064,9 +1064,8 @@ img.zoomable:focus-visible {
   cursor: zoom-in;
 }
 
-/* Class "zoomed" is set by imgbox.js */
+/* Class "zoomed" and the zoom itself are set by imgbox.js */
 .imgbox img.zoomed {
-  transform: scale(2);  /* 2 is zoom factor */
   transform-origin: 0 0;
   cursor: zoom-out;
 }
