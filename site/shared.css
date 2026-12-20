@@ -175,6 +175,28 @@ aside hr {
   grid-area: rightSidebar;
 }
 
+/* On phones the sidebar is toggle-able
+   <aside><details class="sidebar-toggle"><summary>Button text</summary> ...sidebar... </details></aside>
+   On wider screens it is always open and the button is hidden.
+   (Browsers older than 2025 don't know ::details-content, so they keep the button there too.) */
+.sidebar-toggle > summary {
+  padding: 0.5em;
+  font-size: 1.25em;
+  cursor: pointer;
+}
+
+@media (min-width: 801px) {
+  @supports selector(::details-content) {
+    .sidebar-toggle > summary {
+      display: none;
+    }
+
+    .sidebar-toggle::details-content {
+      content-visibility: visible;
+    }
+  }
+}
+
 .sidebar-title {
   font-weight: bold;
   font-size: 2.2em;
@@ -1229,7 +1251,6 @@ img.zoomable:focus-visible {
 
 
   aside {
-    border-bottom: 1px solid;
     padding: 9px;
     font-size: 0.9em;
   }
