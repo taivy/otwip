@@ -181,8 +181,9 @@ aside hr {
    (Browsers older than 2025 don't know ::details-content, so they keep the button there too.) */
 .sidebar-toggle > summary {
   padding: 0.5em;
-  font-size: 1.25em;
+  font-size: 1.6em;
   cursor: pointer;
+  font-weight: bold;
 }
 
 @media (min-width: 801px) {
@@ -256,6 +257,10 @@ aside hr {
   line-height: 2.0em;
   margin-top: -0.5em;
   padding-left: 1em;
+}
+
+.sidebar-section details {
+  padding-bottom: 0.7em;
 }
 
 /* Sidebar Blockquote: */
