@@ -13,6 +13,11 @@
 // Click on the picture in the box zooms it in, second click zooms out.
 // Pinch on a trackpad or Ctrl + mouse wheel zooms in and out smoothly.
 // Drag the zoomed picture with the mouse to move it
+//
+// Pictures in a gallery (inside class="gallery") get arrows on the sides of the
+// screen to go to the previous and next picture of that gallery, and a counter
+// ("3 / 19") under the picture. The left and right arrow keys and swiping on a
+// touch screen also work. After the last picture the gallery resets to the first one
 
 // CSS selector to exclude images
 const IMGBOX_SKIP = "header, a, .marquee, .sidebar-marquee, .no-zoom, [aria-hidden='true'], .imgbox";
@@ -23,7 +28,8 @@ const IMGBOX_CLICK_ZOOM = 2;
 const IMGBOX_MAX_ZOOM = 4;
 
 // Build the modal markup: <dialog> box, close button, zoomed picture (in a box that
-// scrolls when it's zoomed in) and caption;
+// scrolls when it's zoomed in), caption and arrows to the previous and next picture
+// (after the picture, so they show on top of it where they overlap);
 // closedby="any" allows the browser close it when clicking outside the box (light dismiss)
 const imgbox = document.createElement("dialog");
 imgbox.className = "imgbox";
@@ -33,14 +39,74 @@ imgbox.innerHTML =
   '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5 M8.5 1.5 1.5 8.5"/></svg>' +
   "</button>" +
   '<div class="imgbox-view"><img alt="" draggable="false"></div>' +
-  '<p class="imgbox-caption"></p>';
+  // aria-live: screen readers read the new counter after going to another picture
+  '<p class="imgbox-caption" aria-live="polite"></p>' +
+  '<button type="button" class="imgbox-arrow imgbox-previous" aria-label="Previous picture">' +
+  '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5 6.5 8.5"/></svg>' +
+  "</button>" +
+  '<button type="button" class="imgbox-arrow imgbox-next" aria-label="Next picture">' +
+  '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg>' +
+  "</button>";
 document.body.append(imgbox);
 
 const imgboxView = imgbox.querySelector(".imgbox-view");
 const imgboxImage = imgbox.querySelector("img");
 const imgboxCaption = imgbox.querySelector(".imgbox-caption");
+const imgboxPrevious = imgbox.querySelector(".imgbox-previous");
+const imgboxNext = imgbox.querySelector(".imgbox-next");
+
+// The pictures the arrows slide through (the gallery),
+// and index of one that is in the box now
+let imgboxPictures = [];
+let imgboxIndex = 0;
 
 function openImgbox(img) {
+  const gallery = img.closest(".gallery");
+  imgboxPictures = gallery ? [...gallery.querySelectorAll("img.zoomable")] : [img];
+  imgboxIndex = imgboxPictures.indexOf(img);
+  // No arrows for the only image in gallery or image not in gallery
+  imgboxPrevious.hidden = imgboxNext.hidden = imgboxPictures.length < 2;
+  showInImgbox(img);
+  imgbox.showModal();
+}
+
+function stepImgbox(step) {
+  const count = imgboxPictures.length;
+  // The arrows are hidden in this case, but arrow keys and swipes can reach this
+  if (count < 2) return;
+  // + count so that going back from the first picture gives the last (-1 % count would be -1)
+  imgboxIndex = (imgboxIndex + step + count) % count;
+  zoomImgbox(1, 0, 0);
+  // Remove the old picture, otherwise the browser keeps showing it until
+  // the new one has downloaded, instead of the new one's thumb
+  imgboxImage.removeAttribute("src");
+  showInImgbox(imgboxPictures[imgboxIndex]);
+}
+
+imgboxPrevious.addEventListener("click", () => stepImgbox(-1));
+imgboxNext.addEventListener("click", () => stepImgbox(1));
+
+imgbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") stepImgbox(-1);
+  if (event.key === "ArrowRight") stepImgbox(1);
+});
+
+// Swipe left or right on a touch screen to go to the next or previous picture.
+// Not while the picture is zoomed in by a tap: then swiping moves the picture.
+// (When the whole page is zoomed in by pinching, a swipe isn't counted
+let imgboxSwipeStart = null;
+imgbox.addEventListener("touchstart", (event) => {
+  imgboxSwipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+imgbox.addEventListener("touchend", (event) => {
+  if (!imgboxSwipeStart || imgboxZoom > 1) return;
+  const dx = event.changedTouches[0].clientX - imgboxSwipeStart.clientX;
+  const dy = event.changedTouches[0].clientY - imgboxSwipeStart.clientY;
+  // A swipe is at least 50px long, and more left or right than up or down
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepImgbox(dx < 0 ? 1 : -1);
+});
+
+function showInImgbox(img) {
   const text = img.alt || img.closest("[title]")?.title || "";
   // The box opens the full-size picture (img.src), not the small thumb that pages
   // with srcset show (img.currentSrc, made by scripts/make_thumbs.py). The full-size
@@ -52,10 +118,11 @@ function openImgbox(img) {
   imgboxImage.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
   imgboxImage.classList.toggle("loading", !imgboxImage.complete);
   imgboxImage.alt = text;
-  imgboxCaption.textContent = text;
-  imgboxCaption.hidden = text === "";
+  // Counter for pictures in a gallery ("3 / 19"), before the caption text
+  const counter = imgboxPictures.length > 1 ? `${imgboxIndex + 1} / ${imgboxPictures.length}` : "";
+  imgboxCaption.textContent = [counter, text].filter(Boolean).join(" · ");
+  imgboxCaption.hidden = imgboxCaption.textContent === "";
   imgbox.setAttribute("aria-label", text || "Full size picture");
-  imgbox.showModal();
 }
 
 // Once the full-size image has loaded, its own size sets the box's size, and the
