@@ -1136,9 +1136,9 @@ img.zoomable:focus-visible {
   cursor: zoom-out;
 }
 
-.imgbox-close {
-  align-self: flex-end;
-  /* Center the "X" picture inside the button */
+/* "X" button, and arrows to the previous and next picture of a gallery */
+.imgbox-close,
+.imgbox-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1149,13 +1149,39 @@ img.zoomable:focus-visible {
   padding: 0;
   font-size: 1.5em;
   color: var(--link-color);
-  background: transparent;
+  background: var(--content-background-color);
   border: var(--border);
   border-radius: 6px;
   cursor: pointer;
 }
 
-.imgbox-close svg {
+.imgbox-close {
+  align-self: flex-end;
+}
+
+/* The arrows stay in the middle of the screen's left and right edges, outside
+   the box (on phones, over the edges of the picture) */
+.imgbox-arrow {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* Without this rule, "display: flex" above would override it */
+.imgbox-arrow[hidden] {
+  display: none;
+}
+
+.imgbox-previous {
+  left: var(--margin);
+}
+
+.imgbox-next {
+  right: var(--margin);
+}
+
+.imgbox-close svg,
+.imgbox-arrow svg {
   width: 0.65em;
   height: 0.65em;
   fill: none;
@@ -1163,8 +1189,13 @@ img.zoomable:focus-visible {
   stroke-width: 1.3;
 }
 
-.imgbox-close:hover {
-  color: var(--link-color-hover);
+/* The rule isn't applied on touch devices: on phones a tapped item remains
+   in "hovered" state, so the button would stay in this color */
+@media (hover: hover) {
+  .imgbox-close:hover,
+  .imgbox-arrow:hover {
+    color: var(--link-color-hover);
+  }
 }
 
 .imgbox-caption {
