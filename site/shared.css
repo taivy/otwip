@@ -28,6 +28,87 @@
 }
 
 /* -------------------------------------------------------- */
+/*              PAGE CSS: PROLOGUE                          */
+/* -------------------------------------------------------- */
+
+.prologue {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #18062e;
+  --sidebar-background-color: #18062e;
+
+  /* Text Colors: */
+  --text-color: #B58FDC;
+  --sidebar-text-color: #B58FDC;
+  --link-color: #43F90B;
+  --link-color-hover: #ff59a1;
+  --bold-text-color: #B18AFF;
+
+  strong, b {
+  color: var(--bold-text-color);
+  }
+  
+  ::selection {
+  /* (Text highlighted by the user) */
+  background: #3cb371;
+  color: #000000;
+  }
+  
+  body {
+  background-image: url("https://otep.neocities.org/Style%20images/prologuebackground.png");
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  }
+
+  /* Other Settings: */
+  --padding: 24px;
+  --border: 1px dashed #43F90B;
+}
+
+/* -------------------------------------------------------- */
+/*              PAGE CSS: EPILOGUE                          */
+/* -------------------------------------------------------- */
+
+.epilogue {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #2A272A;
+  --sidebar-background-color: #2A272A;
+
+  /* Text Colors: */
+  --text-color: #75fa4c;
+  --sidebar-text-color: #75fa4c;
+  --link-color: #BFFB50;
+  --link-color-hover: #50FB92;
+  --bold-text-color: #50FB92;
+
+  strong, b {
+  color: var(--bold-text-color);
+  }
+  
+  ::selection {
+  /* (Text highlighted by the user) */
+  background: #3cb371;
+  color: #000000;
+}
+  
+  body {
+  background-image: none;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  }
+
+
+  /* Borders: */
+  --border: 1px dashed #BFFB50;
+  --padding: 24px;
+}
+
+/* -------------------------------------------------------- */
 /* BASICS */
 /* -------------------------------------------------------- */
 
